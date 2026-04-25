@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Skill-Profil erfassen</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        h1 { margin-bottom: 0.25rem; }
+        p.lead { color: #555; margin-top: 0; }
+        label { display: block; margin-top: 1rem; font-weight: 600; }
+        input[type=text], textarea {
+            width: 100%; padding: 0.5rem; font-size: 1rem;
+            border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        textarea { min-height: 80px; resize: vertical; }
+        button {
+            margin-top: 1.5rem; padding: 0.6rem 1.2rem; font-size: 1rem;
+            background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer;
+        }
+        button:hover { background: #1d4ed8; }
+        .saved {
+            background: #dcfce7; color: #166534; padding: 0.75rem 1rem;
+            border-radius: 4px; margin-bottom: 1rem;
+        }
+        nav { margin-bottom: 1rem; }
+        nav a { color: #2563eb; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav><a href="/admin">→ Admin-Übersicht</a></nav>
+    <h1>Skill-Profil erfassen</h1>
+    <p class="lead">Bitte fülle die folgenden Felder aus.</p>
+
+    {% if saved %}
+        <div class="saved">Profil wurde gespeichert.</div>
+    {% endif %}
+
+    <form method="post" action="/">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="current_role">Aktuelle Rolle</label>
+        <input type="text" id="current_role" name="current_role" required>
+
+        <label for="education">Ausbildung / Zertifikate</label>
+        <textarea id="education" name="education" required></textarea>
+
+        <label for="interests">Interessen</label>
+        <textarea id="interests" name="interests" required></textarea>
+
+        <label for="future_role">Gewünschte Zukunftsrolle</label>
+        <input type="text" id="future_role" name="future_role" required>
+
+        <button type="submit">Speichern</button>
+    </form>
+</body>
+</html>

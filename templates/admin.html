@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Admin – Skill-Profile</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        h1 { margin-bottom: 0.25rem; }
+        nav { margin-bottom: 1rem; }
+        nav a { color: #2563eb; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+        th { background: #f3f4f6; }
+        tr:nth-child(even) { background: #fafafa; }
+        .empty { color: #555; font-style: italic; margin-top: 1rem; }
+        .count { color: #555; }
+    </style>
+</head>
+<body>
+    <nav><a href="/">← Zurück zum Formular</a></nav>
+    <h1>Erfasste Skill-Profile</h1>
+    <p class="count">{{ profiles|length }} Eintrag/Einträge</p>
+
+    {% if profiles %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Aktuelle Rolle</th>
+                    <th>Ausbildung / Zertifikate</th>
+                    <th>Interessen</th>
+                    <th>Zukunftsrolle</th>
+                    <th>Erstellt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in profiles %}
+                    <tr>
+                        <td>{{ p["id"] }}</td>
+                        <td>{{ p["name"] }}</td>
+                        <td>{{ p["current_role"] }}</td>
+                        <td>{{ p["education"] }}</td>
+                        <td>{{ p["interests"] }}</td>
+                        <td>{{ p["future_role"] }}</td>
+                        <td>{{ p["created_at"] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">Noch keine Profile erfasst.</p>
+    {% endif %}
+</body>
+</html>
